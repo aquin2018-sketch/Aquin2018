@@ -1,0 +1,716 @@
+/* ==========================================================================
+   Design Tokens & Variables
+   ========================================================================== */
+:root {
+  --color-primary: #0B192C;
+  /* Azul Marinho Profundo */
+  --color-secondary: #1E3E62;
+  /* Azul Metálico / Azul Aço */
+  --color-accent: #F0F4F8;
+  /* Azul Gelo / Cinza Azulado Claro */
+  --color-white: #FFFFFF;
+  /* Branco Puro */
+  --color-text: #333333;
+  --color-text-light: #5A6A7D;
+
+  --font-heading: 'Playfair Display', serif;
+  --font-body: 'Inter', sans-serif;
+
+  --shadow-sm: 0 4px 6px -1px rgba(11, 25, 44, 0.1), 0 2px 4px -1px rgba(11, 25, 44, 0.06);
+  --shadow-md: 0 10px 15px -3px rgba(11, 25, 44, 0.1), 0 4px 6px -2px rgba(11, 25, 44, 0.05);
+  --shadow-lg: 0 20px 25px -5px rgba(11, 25, 44, 0.1), 0 10px 10px -5px rgba(11, 25, 44, 0.04);
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+
+  --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ==========================================================================
+   Reset & Base Styles
+   ========================================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--color-text);
+  line-height: 1.6;
+  background-color: var(--color-white);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading);
+  color: var(--color-primary);
+  line-height: 1.2;
+}
+
+p {
+  margin-bottom: 1rem;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.text-center {
+  text-align: center;
+}
+
+.mb-4 {
+  margin-bottom: 24px;
+}
+
+.mt-4 {
+  margin-top: 24px;
+}
+
+.text-light {
+  color: var(--color-white);
+}
+
+/* ==========================================================================
+   Typography & Titles
+   ========================================================================== */
+.section-title {
+  font-size: clamp(2rem, 4vw, 2.75rem);
+  text-align: center;
+  margin-bottom: 16px;
+}
+
+.section-subtitle {
+  text-align: center;
+  max-width: 800px;
+  margin: 0 auto 48px;
+  font-size: 1.125rem;
+  color: var(--color-text-light);
+}
+
+/* ==========================================================================
+   Buttons
+   ========================================================================== */
+.cta-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px 32px;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 1.05rem;
+  cursor: pointer;
+  transition: var(--transition);
+  border: none;
+  text-decoration: none;
+}
+
+.cta-button.primary {
+  background-color: var(--color-secondary);
+  color: var(--color-white);
+  box-shadow: var(--shadow-md);
+}
+
+.cta-button.primary:hover {
+  background-color: var(--color-primary);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+}
+
+.cta-button.secondary {
+  background-color: var(--color-white);
+  color: var(--color-primary);
+  box-shadow: var(--shadow-md);
+}
+
+.cta-button.secondary:hover {
+  background-color: var(--color-accent);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+}
+
+.cta-button.full-width {
+  width: 100%;
+}
+
+/* ==========================================================================
+   1. Hero Section
+   ========================================================================== */
+.hero-section {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  background-image: url('fotos da casa/FACHADA 01 - CASA 9 X 20_1 - Photo.jpg');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  padding: 80px 0;
+}
+
+.hero-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to bottom, rgba(11, 25, 44, 0.7), rgba(11, 25, 44, 0.9));
+  z-index: 1;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+  align-items: center;
+}
+
+.hero-text h1 {
+  color: var(--color-white);
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  margin-bottom: 24px;
+}
+
+.hero-text p {
+  color: #E2E8F0;
+  font-size: 1.25rem;
+  margin-bottom: 40px;
+  line-height: 1.8;
+}
+
+.hero-visual {
+  display: flex;
+  justify-content: center;
+}
+
+.video-card {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: var(--radius-lg);
+  padding: 16px;
+  text-align: center;
+  box-shadow: var(--shadow-lg);
+  max-width: 400px;
+  width: 100%;
+  transition: transform 0.4s ease;
+}
+
+.video-card:hover {
+  transform: translateY(-5px) scale(1.02);
+}
+
+.video-player {
+  width: 100%;
+  border-radius: var(--radius-md);
+  display: block;
+}
+
+.video-tag {
+  color: var(--color-white);
+  font-weight: 500;
+  font-size: 0.95rem;
+  letter-spacing: 0.5px;
+}
+
+/* ==========================================================================
+   2. Condição Financeira
+   ========================================================================== */
+.finance-section {
+  background-color: var(--color-accent);
+  padding: 100px 0;
+}
+
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 32px;
+  margin-bottom: 48px;
+}
+
+.finance-card {
+  background: var(--color-white);
+  border-radius: var(--radius-lg);
+  padding: 40px 32px;
+  text-align: center;
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition);
+  border-bottom: 4px solid transparent;
+}
+
+.finance-card:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-lg);
+  border-bottom-color: var(--color-secondary);
+}
+
+.card-icon {
+  width: 64px;
+  height: 64px;
+  background: var(--color-accent);
+  color: var(--color-secondary);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 24px;
+}
+
+.finance-card h3 {
+  font-family: var(--font-body);
+  font-size: 1.125rem;
+  color: var(--color-text-light);
+  margin-bottom: 12px;
+  font-weight: 500;
+}
+
+.finance-card p {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--color-primary);
+  margin: 0;
+}
+
+.income-option {
+  font-size: 1.1rem !important;
+  font-weight: 500 !important;
+  color: var(--color-text) !important;
+  line-height: 1.4;
+}
+
+.income-option small {
+  font-weight: 700;
+  color: var(--color-secondary);
+  font-size: 0.95rem;
+}
+
+.mt-3 {
+  margin-top: 16px !important;
+}
+
+.finance-quote {
+  background: var(--color-white);
+  padding: 32px 40px;
+  border-radius: var(--radius-md);
+  border-left: 6px solid var(--color-secondary);
+  font-size: 1.125rem;
+  color: var(--color-primary);
+  font-style: italic;
+  box-shadow: var(--shadow-sm);
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+/* ==========================================================================
+   3. Detalhes do Projeto
+   ========================================================================== */
+.project-details {
+  background-color: var(--color-white);
+  padding: 100px 0;
+}
+
+.split-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+  align-items: center;
+  margin-top: 56px;
+}
+
+.detail-gallery {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+}
+
+.gallery-img {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+}
+
+.detail-list {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.detail-item {
+  position: relative;
+  padding-left: 24px;
+}
+
+.detail-item::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 8px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--color-secondary);
+}
+
+.detail-item h3 {
+  font-size: 1.25rem;
+  margin-bottom: 8px;
+}
+
+.detail-item p {
+  color: var(--color-text-light);
+  margin: 0;
+}
+
+/* ==========================================================================
+   3.5 Planta Humanizada
+   ========================================================================== */
+.floorplan-section {
+  background-color: var(--color-accent);
+  padding: 100px 0;
+}
+
+.floorplan-img-wrapper {
+  text-align: center;
+  display: flex;
+  justify-content: center;
+}
+
+.floorplan-img {
+  width: 100%;
+  max-width: 450px;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  object-fit: contain;
+}
+
+/* ==========================================================================
+   4. Localização e Loteamento
+   ========================================================================== */
+.location-details {
+  background-color: var(--color-white);
+  padding: 100px 0;
+}
+
+.location-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.location-img {
+  width: 100%;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  object-fit: contain;
+  margin-bottom: 24px;
+}
+
+.location-img.border {
+  border: 4px solid var(--color-secondary);
+}
+
+.location-item h3 {
+  font-size: 1.25rem;
+  margin-bottom: 8px;
+}
+
+.location-item p {
+  color: var(--color-text-light);
+  margin: 0;
+}
+
+/* ==========================================================================
+   5. Gatilho de Urgência
+   ========================================================================== */
+.urgency-section {
+  background-color: var(--color-primary);
+  padding: 100px 0;
+  color: var(--color-white);
+}
+
+.urgency-blocks {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  max-width: 800px;
+  margin: 48px auto;
+}
+
+.urgency-block {
+  padding: 32px;
+  border-radius: var(--radius-md);
+  font-size: 1.125rem;
+  line-height: 1.7;
+}
+
+.transparent-block {
+  background: transparent;
+  border-left: 4px solid var(--color-secondary);
+  padding-left: 28px;
+}
+
+.solid-block {
+  background-color: var(--color-secondary);
+  display: flex;
+  gap: 24px;
+  align-items: flex-start;
+  box-shadow: var(--shadow-lg);
+}
+
+.alert-icon {
+  color: var(--color-white);
+  flex-shrink: 0;
+  margin-top: 4px;
+}
+
+.solid-block p {
+  margin: 0;
+}
+
+/* ==========================================================================
+   6. Formulário de Captura
+   ========================================================================== */
+.lead-capture {
+  background-color: var(--color-accent);
+  padding: 100px 0;
+}
+
+.capture-card {
+  background: var(--color-white);
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 56px 48px;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+}
+
+.capture-form {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-group label {
+  font-weight: 500;
+  color: var(--color-primary);
+  font-size: 0.95rem;
+}
+
+.form-group input,
+.form-group select {
+  padding: 16px;
+  border: 1px solid #CBD5E1;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  transition: var(--transition);
+  background-color: #F8FAFC;
+  color: var(--color-text);
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  outline: none;
+  border-color: var(--color-secondary);
+  box-shadow: 0 0 0 3px rgba(30, 62, 98, 0.1);
+  background-color: var(--color-white);
+}
+
+/* ==========================================================================
+   7. Quem Somos
+   ========================================================================== */
+.about-section {
+  background-color: var(--color-white);
+  padding: 100px 0;
+}
+
+.logo-area {
+  margin-bottom: 40px;
+}
+
+.company-logo {
+  max-width: 250px;
+  height: auto;
+  display: block;
+}
+
+.stats-box {
+  background-color: var(--color-accent);
+  padding: 40px;
+  border-radius: var(--radius-lg);
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.stat-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 1.125rem;
+  font-weight: 500;
+  color: var(--color-primary);
+}
+
+.stat-item svg {
+  color: var(--color-secondary);
+  flex-shrink: 0;
+}
+
+.author-image {
+  width: 100%;
+  height: 480px;
+  border-radius: var(--radius-lg);
+  margin-bottom: -20px;
+  position: relative;
+  z-index: 1;
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+}
+
+.author-img-tag {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 30%;
+}
+
+.author-card {
+  position: relative;
+  z-index: 2;
+  background: var(--color-white);
+  padding: 40px;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  width: 90%;
+  margin: 0 auto;
+}
+
+.author-card h4 {
+  font-size: 1.5rem;
+  margin-bottom: 4px;
+}
+
+.author-card .role {
+  display: block;
+  color: var(--color-secondary);
+  font-weight: 500;
+  margin-bottom: 16px;
+  font-size: 0.95rem;
+}
+
+.author-card p {
+  color: var(--color-text-light);
+  margin: 0;
+}
+
+/* ==========================================================================
+   Responsive Design
+   ========================================================================== */
+@media (max-width: 992px) {
+
+  .hero-content,
+  .split-layout {
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+
+  .hero-text {
+    text-align: center;
+    order: 1;
+  }
+
+  .hero-visual {
+    order: 2;
+  }
+
+  .capture-card {
+    padding: 40px 32px;
+  }
+}
+
+@media (max-width: 768px) {
+  .section-title {
+    font-size: 2rem;
+  }
+
+  .hero-section {
+    padding: 120px 0 80px;
+  }
+
+  .finance-section,
+  .project-details,
+  .urgency-section,
+  .lead-capture,
+  .about-section {
+    padding: 64px 0;
+  }
+
+  .finance-quote {
+    padding: 24px;
+    font-size: 1rem;
+  }
+
+  /* Galeria ajustada para mobile nativamente pelo display flex-column */
+
+  .location-caption {
+    width: 100%;
+    text-align: center;
+    border-radius: 0;
+  }
+
+  .urgency-block {
+    padding: 24px;
+  }
+
+  .solid-block {
+    flex-direction: column;
+    gap: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .capture-card {
+    padding: 32px 24px;
+  }
+
+  .author-card {
+    width: 100%;
+    padding: 24px;
+  }
+}
